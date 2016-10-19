@@ -11,4 +11,7 @@ The layout follows the guideline by having the AngularJS application under one f
 
 Depending on your preferences, you can put dependencies in a folder, but for this demo I only had one so I left it at the root of the app. You will be probably using npm or such dependency management tool, so I would follow best practice of the tool. It's just a question of changing URL and for a full application I would put them in a folder even if one as it will evolve and may end up with a lot of them.
 
+##Dependencies
+I'm using the angularjs-dropdown-multiselect and therefore you will need to install lodash.js. Current code puts it under /app/lodash as I got errors trying to use CDN and didn't have time to look into making it work.
+
 [Next Index.html](../wiki/index.html)
