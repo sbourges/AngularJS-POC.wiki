@@ -12,8 +12,10 @@ An order has the following elements:
 - A name provided by the client. The name needs to start with a number of letter and has at least 4 characters and a maximum of 100 characters. It is a required field.
 - A status indicating the state of the order. Status can be: In Draft, Submitted, Approved, Completed and Shipped.
 - When is the order due in store. Represented as a date in the YYYY-MM-DD format. It is a required field.
-- Where to ship the sign. The user can select among the following choices: HQ, Division, Region and Store. It is a required field.
+- Where to ship the sign. The user can select among the following choices: HQ, Division and Store. It is a required field and will auto-populate the same field in a new promotion.
 - When the system estimates it will be shipped. Represented as a date in the YYYY-MM-DD format. It is an optional field.
+- Is the order a test order (signs are not generated and doesn't count in reports).
+- Any order level notes (up to 2000 characters).
 - One or more Promotion attached to it.
 
 The user needs to be able to create a new order, view, update and delete existing ones.
@@ -21,24 +23,22 @@ The user needs to be able to create a new order, view, update and delete existin
 A promotion has the following elements:
 - A promotion text. The text needs to start with a number of letter and has at least 4 characters and a maximum of 500 characters. It is a required field. 
 - When is the order due in store. Represented as a date in the YYYY-MM-DD format. This would override the value found in the Order for that promotion.
-- Where to ship the sign. The user can select among the following choices: HQ, Division, Region and Store. This would override the value found in the Order for that promotion.
-- Notes. A maximum of 4000 characters. After that, nobody reads it anyway ;).
+- Where to ship the sign. The user can select among the following choices: HQ, Division and Store. Populated by default from the order, but can be changed.
+- Notes. A maximum of 2000 characters. After that, nobody reads it anyway ;).
 
 ##Sign
 A sign has the following elements:
 -    One of the following pre-defined type of sign: Banner, Dangler, Insert Sign Only, Pump Topper, Translite, Window Banner Sml, Window Banner Med, Window Banner Lrg. It is a required field.
 - A status indicating the state of the order. Status can be: In Draft, Submitted, Worked On, Completed and Shipped.
 - Sign width and height. Need to be a positive integer or a positive decimal with a precision of maximum 3 digits. Number can't be greater than 999.999 and can't be zero. They are required field.
-- Where to ship the sign. The user can select among the following choices: HQ, Division, Region and Store. This would override the value found in the Order or Promotion for that sign.
+- Where to ship the sign. According where the promotion says to ship to, a list of HQ, division or stores will appear.
 - What stock to use among the following options. It is a required field.
-  * .002X48X54 CLR VISION STATIC CLING
-  *  .002X48X54 WHT VISION STATIC CLING
-  *  .012 X 24 X 37 RECEPTIVE MAGNET SHEET
-  *  .012 X 25 X 37 WHITE ABS SMOOTH/MATTE
-  *  .012X24X37 RECEPTIVE MAGNET SHEET
-  *  .040 X 48 X 144 AL SHEET WHITE/WHITE
-  *  .040 X 50 X 98 TRANSLUCENT WHITE STYRENE
-  *  .060 48X96 CLR POLYCARBONATE PC SM
+  * .012 White
+  * .020 White
+  * .012 Transparent
+  * .020 Transparent
+  * .020 Magnet
+  * .040 Magnet
 - Notes. A maximum of 4000 characters.
 
 [Next Design](../wiki/Design)
